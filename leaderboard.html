@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">⚽ FOOTBALL <span>HISTORY</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="game.html">Play</a>
+        <a href="history.html">History</a>
+        <a href="leaderboard.html" class="active">Leaderboard</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<section class="page-section">
+    <h1>🏆 Hall of Champions</h1>
+    <p class="subtitle">The best football history quiz players.</p>
+
+    <div class="leaderboard-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+
+            <tbody id="leaderboard-body"></tbody>
+        </table>
+
+        <button class="btn" onclick="clearLeaderboard()">
+            Reset Leaderboard
+        </button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Football History Quiz</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+
+/* ==============================
+   FOOTBALL HISTORY QUIZ
+   GLOBAL STYLES
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #081411;
+    color: #f1f5f2;
+    min-height: 100vh;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+select {
+    font: inherit;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+.navbar {
+    background: #10231b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    border-bottom: 1px solid #254b37;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #43d17b;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #c8d6ce;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #43d17b;
+}
+
+/* ==============================
+   HOME HERO
+============================== */
+
+.hero {
+    min-height: 80vh;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(5, 18, 12, 0.96),
+        rgba(5, 18, 12, 0.65)),
+        url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80");
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tagline {
+    color: #43d17b;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 70px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #43d17b;
+}
+
+.hero-text {
+    color: #d0d9d4;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.btn {
+    display: inline-block;
+    background: #27b866;
+    color: #07140d;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 5px;
+}
+
+.btn:hover {
+    background: #45e487;
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #43d17b;
+    color: #43d17b;
+}
+
+.btn-outline:hover {
+    background: #43d17b;
+    color: #07140d;
+}
+
+/* ==============================
+   HOME FEATURES
+============================== */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 60px 7%;
+}
+
+.feature-card {
+    background: #12251b;
+    padding: 30px 20px;
+    border: 1px solid #254b37;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #43d17b;
+}
+
+.feature-card h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+    color: #43d17b;
+}
+
+.feature-card p {
+    color: #aabdb1;
+    line-height: 1.6;
+}
+
+/* ==============================
+   GAME PAGE
+============================== */
+
+.game-container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.game-container h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.game-container > p {
+    color: #aabdb1;
+    margin-bottom: 25px;
+}
+
+.difficulty-box {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #12251b;
+    border-radius: 12px;
+}
+
+.difficulty-box label {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.difficulty-box select {
+    background: #081411;
+    color: white;
+    padding: 12px;
+    border: 1px solid #43d17b;
+    border-radius: 8px;
+}
+
+.quiz-card {
+    background: #12251b;
+    border: 1px solid #254b37;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: left;
+}
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #43d17b;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #26392e;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: #43d17b;
+    transition: width 0.4s;
+}
+
+#question {
+    font-size: 23px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer-btn {
+    background: #1b3325;
+    color: white;
+    border: 1px solid #355743;
+    padding: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.answer-btn:hover:not(:disabled) {
+    background: #254b37;
+    border-color: #43d17b;
+}
+
+.answer-btn:disabled {
+    cursor: default;
+}
+
+.answer-btn.correct {
+    background: #176a3b;
+    border-color: #43d17b;
+}
+
+.answer-btn.wrong {
+    background: #792e2e;
+    border-color: #ff6b6b;
+}
+
+#feedback {
+    margin-top: 20px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+#next-btn {
+    margin-top: 20px;
+}
+
+.result-box {
+    margin-top: 25px;
+    padding: 25px;
+    background: #163322;
+    border-radius: 15px;
+    display: none;
+}
+
+.result-box h2 {
+    color: #43d17b;
+    margin-bottom: 15px;
+}
+
+.result-box p {
+    margin: 10px 0;
+}
+
+/* ==============================
+   HISTORY PAGE
+============================== */
+
+.page-section {
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.page-section h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #aabdb1;
+    margin-bottom: 40px;
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.history-card {
+    background: #12251b;
+    border: 1px solid #254b37;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.history-card:hover {
+    transform: translateY(-5px);
+    border-color: #43d17b;
+}
+
+.history-card h2 {
+    color: #43d17b;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.history-card h3 {
+    margin-bottom: 12px;
+}
+
+.history-card p {
+    color: #aabdb1;
+    line-height: 1.8;
+}
+
+/* ==============================
+   LEADERBOARD
+============================== */
+
+.leaderboard-card {
+    max-width: 850px;
+    margin: auto;
+    background: #12251b;
+    border: 1px solid #254b37;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+}
+
+th,
+td {
+    padding: 17px;
+    border-bottom: 1px solid #254b37;
+}
+
+th {
+    color: #43d17b;
+}
+
+td {
+    color: #d9e5dd;
+}
+
+tbody tr:hover {
+    background: #1b3325;
+}
+
+/* ==============================
+   ABOUT
+============================== */
+
+.about-card {
+    max-width: 800px;
+    margin: auto;
+    text-align: left;
+    background: #12251b;
+    padding: 35px;
+    border: 1px solid #254b37;
+    border-radius: 15px;
+}
+
+.about-card h2,
+.about-card h3 {
+    color: #43d17b;
+    margin: 25px 0 15px;
+}
+
+.about-card p,
+.about-card li {
+    color: #c0d0c6;
+    line-height: 1.8;
+}
+
+.about-card ul {
+    padding-left: 25px;
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #81988a;
+    border-top: 1px solid #254b37;
+    margin-top: 40px;
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 900px) {
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .history-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .features,
+    .history-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .page-section h1 {
+        font-size: 30px;
+    }
+
+    .game-container {
+        margin: 25px auto;
+    }
+
+    .quiz-card {
+        padding: 20px;
+    }
+
+    .quiz-info {
+        font-size: 13px;
+    }
+
+    .difficulty-box select {
+        margin-top: 10px;
+    }
+
+    th,
+    td {
+        padding: 10px 5px;
+        font-size: 14px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+}
